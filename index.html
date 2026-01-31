@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Générateur de Mot de Passe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2> Générateur de Mot de Passe</h2>
+
+    <input type="number" id="letters" placeholder="Nombre de lettres" min="0">
+    <input type="number" id="digits" placeholder="Nombre de chiffres" min="0">
+    <input type="number" id="symbols" placeholder="Nombre de symboles" min="0">
+
+    <br>
+    <button onclick="generatePassword()">Générer le mot de passe</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function generatePassword() {
+        let lettersCount = parseInt(document.getElementById("letters").value) || 0;
+        let digitsCount = parseInt(document.getElementById("digits").value) || 0;
+        let symbolsCount = parseInt(document.getElementById("symbols").value) || 0;
+
+        if (lettersCount < 0 || digitsCount < 0 || symbolsCount < 0) {
+            alert("Veuillez entrer des valeurs valides !");
+            return;
+        }
+
+        let letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        let digits = "0123456789";
+        let symbols = "!@#$%^&*()_+-=.";
+
+        let password = [];
+
+        for (let i=0; i<lettersCount; i++) {
+            password.push(letters[Math.floor(Math.random()*letters.length)]);
+        }
+
+        for (let i=0; i<digitsCount; i++) {
+            password.push(digits[Math.floor(Math.random()*digits.length)]);
+        }
+
+        for (let i=0; i<symbolsCount; i++) {
+            password.push(symbols[Math.floor(Math.random()*symbols.length)]);
+        }
+
+        // Mélanger
+        password = password.sort(() => Math.random() - 0.5);
+
+        document.getElementById("result").textContent = password.join("");
+    }
+</script>
+
+</body>
+</html>
